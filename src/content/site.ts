@@ -75,12 +75,41 @@ export const services = [
   { title: "Branded shops", body: "A private store for employees or clients, in your colours.", tag: "Shops" },
 ];
 
-export const stats = { shipped: 21532873, label: "Items shipped worldwide", cities: ["Bengaluru", "London", "New York", "Singapore", "Dubai", "Toronto", "Berlin", "Sydney", "São Paulo", "Mumbai"] };
+export const stats = { shipped: 21532873, label: "Items shipped worldwide" };
 
-export const stories = [
-  { company: "Molis Coaching", title: "How Molis makes events memorable", metric: "3x", metricLabel: "more event follow-ups", color: "#2250ff" },
-  { company: "North", title: "How North builds real connections", metric: "92%", metricLabel: "gift redemption rate", color: "#ff5a1f" },
-  { company: "NFP", title: "How NFP welcomes new hires", metric: "48h", metricLabel: "onboarding kit turnaround", color: "#101218" },
+// Globe on the shipping section: cities shown and the routes drawn between them.
+export const cities: { id: string; label: string; location: [number, number] }[] = [
+  { id: "blr", label: "Bengaluru", location: [12.97, 77.59] },
+  { id: "lon", label: "London", location: [51.51, -0.13] },
+  { id: "nyc", label: "New York", location: [40.71, -74.01] },
+  { id: "sin", label: "Singapore", location: [1.35, 103.82] },
+  { id: "dxb", label: "Dubai", location: [25.2, 55.27] },
+  { id: "syd", label: "Sydney", location: [-33.87, 151.21] },
+  { id: "sao", label: "São Paulo", location: [-23.55, -46.63] },
+  { id: "sfo", label: "San Francisco", location: [37.77, -122.42] },
+];
+
+export const routes: { id: string; from: [number, number]; to: [number, number] }[] = [
+  { id: "blr-lon", from: [12.97, 77.59], to: [51.51, -0.13] },
+  { id: "blr-sin", from: [12.97, 77.59], to: [1.35, 103.82] },
+  { id: "sin-syd", from: [1.35, 103.82], to: [-33.87, 151.21] },
+  { id: "lon-nyc", from: [51.51, -0.13], to: [40.71, -74.01] },
+  { id: "nyc-sao", from: [40.71, -74.01], to: [-23.55, -46.63] },
+  { id: "sfo-blr", from: [37.77, -122.42], to: [12.97, 77.59] },
+  { id: "dxb-lon", from: [25.2, 55.27], to: [51.51, -0.13] },
+];
+
+// SAMPLE stories: replace with real clients, quotes and numbers (with their permission) before launch.
+// Photos go in /public/stories/ and are wired up by setting `photo`, e.g. "/stories/events.jpg".
+export type Story = {
+  category: string; title: string; quote: string; name: string; role: string;
+  metric: string; metricLabel: string; art: "bottle" | "tote" | "hoodie" | "notebook" | "box" | "cap"; photo?: string;
+};
+
+export const stories: Story[] = [
+  { category: "Employee onboarding", title: "Welcome kits that arrive before day one", quote: "New joiners open their kit at home and already feel part of the team.", name: "Client name", role: "Job title, Company", metric: "48h", metricLabel: "kit turnaround", art: "box", photo: "/stories/onboarding.jpg" },
+  { category: "Events", title: "Event swag people actually carry home", quote: "Our booth gifts were still being used months after the event.", name: "Client name", role: "Job title, Company", metric: "3x", metricLabel: "more follow-ups", art: "tote", photo: "/stories/events.jpg" },
+  { category: "Client gifting", title: "Gifts that start the next conversation", quote: "We sent one link, clients picked their gift, and the replies came in.", name: "Client name", role: "Job title, Company", metric: "92%", metricLabel: "redemption rate", art: "bottle", photo: "/stories/gifting.jpg" },
 ];
 
 export const faqs = [

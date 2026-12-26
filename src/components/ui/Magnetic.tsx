@@ -3,10 +3,10 @@ import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
-type Variant = "blue" | "lime" | "ghost" | "light";
+type Variant = "blue" | "dark" | "ghost" | "light";
 const styles: Record<Variant, string> = {
   blue: "bg-blue text-white hover:bg-[#3a63ff]",
-  lime: "bg-fg text-white hover:bg-[#33333a]", // primary
+  dark: "bg-fg text-white hover:bg-[#33333a]",
   light: "bg-white text-fg hover:bg-soft",
   ghost: "bg-soft-2 text-fg hover:bg-[#e4e1da]",
 };
@@ -38,7 +38,7 @@ export function Magnetic({ children, href = "#", variant = "blue", className, st
   }, { scope: wrap });
 
   return (
-    <a ref={wrap} href={href} data-cursor="button"
+    <a ref={wrap} href={href}
       className={cn("inline-flex items-center justify-center rounded-full px-7 py-3.5 text-[0.95rem] font-semibold transition-colors will-change-transform", styles[variant], className)}>
       <span ref={label} className="inline-flex items-center gap-2 will-change-transform">{children}</span>
     </a>

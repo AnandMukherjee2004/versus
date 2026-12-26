@@ -1,5 +1,4 @@
 "use client";
-import { ProductArt } from "@/components/ui/ProductArt";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { faqs } from "@/content/site";
@@ -12,8 +11,7 @@ export function Faq() {
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:grid-cols-12 md:px-10">
         <div className="md:col-span-4">
           <p className="eyebrow text-blue">FAQ</p>
-          <SplitHeading text={"Frequently\nasked."} className="mt-5 text-[clamp(2.6rem,5vw,5rem)]" />
-          <div aria-hidden className="mt-10 hidden h-56 w-56 md:block"><ProductArt kind="box" sizes="224px" /></div>
+          <SplitHeading text={"Frequently\nasked."} className="mt-5 text-[clamp(2.6rem,5vw,5rem)] md:sticky md:top-28" />
         </div>
         <div className="md:col-span-7 md:col-start-6">
           {faqs.map((f, i) => {

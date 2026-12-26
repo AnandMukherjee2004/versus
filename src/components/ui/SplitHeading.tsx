@@ -37,7 +37,7 @@ export function SplitHeading({ text, as: Tag = "h2", className, accentClass = "t
             const word = raw.replace(/\*/g, "");
             return (
               <span key={wi} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-                <span data-w {...(accent ? { "data-accent": "" } : {})} className={cn("inline-block will-change-transform", accent && accentClass)}>{word}</span>
+                <span data-w className={cn("inline-block will-change-transform", accent && accentClass)}>{word}</span>
                 {" "}
               </span>
             );

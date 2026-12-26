@@ -67,12 +67,11 @@ export function VersusSplit() {
             <p className="eyebrow text-blue">{ours.label}</p>
             <SplitHeading text={`Gifts people\n*actually keep.*`} className="mt-5 text-[clamp(2.6rem,6vw,6.4rem)]" />
             <ul className="mt-9 space-y-3 text-lg text-fg/80">
-              {ours.points.map((p) => (<li key={p} className="flex gap-3"><span aria-hidden className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />{p}</li>))}
+              {ours.points.map((p) => (<li key={p} className="flex gap-3"><span aria-hidden className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />{p}</li>))}
             </ul>
           </div>
         </div>
       </div>
-
       {/* VS badge riding the cut */}
       <div ref={badge} aria-hidden className="pointer-events-none absolute top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 md:block">
         <div className="grid h-24 w-24 place-items-center rounded-full bg-lime text-fg shadow-[0_0_0_10px_rgba(200,255,107,.2)]">

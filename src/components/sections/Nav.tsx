@@ -44,7 +44,7 @@ export function Nav() {
           </nav>
           <div className="flex items-center gap-3">
             <a href="#" className="hidden text-sm text-fg/70 hover:text-fg md:block">Log in</a>
-            <Magnetic variant="lime" href="#cta" className="!px-5 !py-2.5 text-sm">Book a demo</Magnetic>
+            <Magnetic variant="dark" href="#cta" className="!px-5 !py-2.5 text-sm">Book a demo</Magnetic>
             <button aria-label="Menu" aria-expanded={open} onClick={() => setOpen(true)} className="grid h-10 w-10 place-items-center rounded-full border border-fg/15 lg:hidden">
               <span className="block h-px w-4 bg-fg shadow-[0_5px_0_var(--color-fg),0_-5px_0_var(--color-fg)]" />
             </button>

@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter_Tight, Instrument_Serif } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { Cursor } from "@/components/ui/Cursor";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const display = Inter_Tight({ variable: "--font-display-face", subsets: ["latin"], display: "swap", weight: ["500", "600", "700"] });
-const serif = Instrument_Serif({ variable: "--font-serif-face", subsets: ["latin"], display: "swap", weight: "400", style: ["normal", "italic"] });
+// One variable family; the optical-size axis switches to the Display cut at headline sizes.
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap", axes: ["opsz"] });
 
 export const metadata: Metadata = {
   title: "Versus — Corporate gifting, done properly",
@@ -18,11 +15,10 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${mono.variable} ${display.variable} ${serif.variable}`}>
+    <html lang="en" className={inter.variable}>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-fg">Skip to content</a>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-blue focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
         <SmoothScroll>
-          <Cursor />
           {children}
         </SmoothScroll>
       </body>

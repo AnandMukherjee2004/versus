@@ -45,7 +45,7 @@ export function Platform() {
 
         <div data-grid className="mt-16 grid auto-rows-[minmax(230px,auto)] grid-cols-1 gap-4 md:grid-cols-12">
           {services.map((s, i) => (
-            <article key={s.title} data-tile onPointerMove={onMove} data-cursor="view"
+            <article key={s.title} data-tile onPointerMove={onMove}
               className={cn("spot group flex flex-col justify-between rounded-[2rem] p-7 md:p-9", spans[i], tones[i])}>
               <div className="flex items-start justify-between">
                 <span className="eyebrow opacity-60">{String(i + 1).padStart(2, "0")} / {s.tag}</span>
